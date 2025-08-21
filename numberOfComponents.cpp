@@ -10,36 +10,48 @@ using namespace std;
 // 4 5
 // 1 3
 
-int row, column;
-int grid[105][105];
-bool visitedArray[105][105];
+vector<int> adjacencyList[1005];
+bool visitedArray[1005];
 
-bool valid(int rowOfChild, int columnOfChild)
+void dfs(int sourceNode)
 {
-    if (rowOfChild < 0 || rowOfChild >= row || columnOfChild < 0 || columnOfChild >= column)
+    visitedArray[sourceNode] = true;
+
+    for (auto childNode : adjacencyList[sourceNode])
     {
-        return false;
-    }
-    else
-    {
-        true;
+        if (visitedArray[childNode] == false)
+        {
+            dfs(childNode);
+        }
     }
 }
 
-// void dfs(int rowOfSource)
-
 int main()
 {
-    cin >> row >> column;
-    for (int i = 0; i < row; i++)
+    int numberOfNode, numberOfEdge;
+    cin >> numberOfNode >> numberOfEdge;
+    for (int i = 0; i < numberOfEdge; i++)
     {
-        for (int j = 0; j < column; j++)
-        {
-            cin >> grid[i][j];
-        }
+        int firstNode, secondNode;
+        cin >> firstNode >> secondNode;
+        adjacencyList[firstNode].push_back(secondNode);
+        adjacencyList[secondNode].push_back(firstNode);
     }
 
     memset(visitedArray, false, sizeof(visitedArray));
+
+    int countElement = 0;
+
+    for (int i = 0; i < numberOfNode; i++)
+    {
+        if (visitedArray[i] == false)
+        {
+            dfs(i);
+            countElement++;
+        }
+    }
+
+    cout << countElement << endl;
 
     return 0;
 }
