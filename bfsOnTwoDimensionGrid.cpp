@@ -1,8 +1,8 @@
 // Input
 // 3 4
 // ....
-// ....
-// ....
+// .#..
+// .#..
 // 1 2
 // 2 0
 
@@ -49,7 +49,7 @@ void bfs(int rowOfSource, int columnOfSource)
             int rowOfChild = rowOfParent + pairVector[i].first;
             int columnOfChild = columnOfParent + pairVector[i].second;
 
-            if (valid(rowOfChild, columnOfChild) == true && visitedArray[rowOfChild][columnOfChild] == false)
+            if (valid(rowOfChild, columnOfChild) == true && visitedArray[rowOfChild][columnOfChild] == false && grid[rowOfChild][columnOfChild] == '.')
             {
                 pairQueue.push({rowOfChild, columnOfChild});
                 visitedArray[rowOfChild][columnOfChild] = true;
