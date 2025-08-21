@@ -4,14 +4,16 @@
 // ....
 // ....
 // 1 2
+// 2 0
 
 #include <bits/stdc++.h>
 using namespace std;
 
 int row, column;
-int grid[105][105];
+char grid[105][105];
 bool visitedArray[105][105];
 vector<pair<int, int>> pairVector = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+int levelArray[105][105];
 
 bool valid(int rowOfChild, int columnOfChild)
 {
@@ -25,23 +27,33 @@ bool valid(int rowOfChild, int columnOfChild)
     }
 }
 
-void bfs(int sourceNode)
+void bfs(int rowOfSource, int columnOfSource)
 {
-    queue<int> integerQueue;
-    integerQueue.push(sourceNode);
-    visitedArray[sourceNode] = true;
+    queue<pair<int, int>> pairQueue;
+    pairQueue.push({rowOfSource, columnOfSource});
+    visitedArray[rowOfSource][columnOfSource] = true;
+    levelArray[rowOfSource][columnOfSource] = 0;
 
-    while (!integerQueue.empty())
+    while (!pairQueue.empty())
     {
-        int parentNode = integerQueue.front();
-        integerQueue.pop();
+        pair<int, int> parentNode = pairQueue.front();
+        pairQueue.pop();
 
-        for (auto childNode : grid[parentNode])
+        int rowOfParent = parentNode.first;
+        int columnOfParent = parentNode.second;
+
+        // cout << rowOfParent << " " << columnOfParent << endl;
+
+        for (int i = 0; i < 4; i++)
         {
-            if (visitedArray[childNode] == false)
+            int rowOfChild = rowOfParent + pairVector[i].first;
+            int columnOfChild = columnOfParent + pairVector[i].second;
+
+            if (valid(rowOfChild, columnOfChild) == true && visitedArray[rowOfChild][columnOfChild] == false)
             {
-                integerQueue.push(childNode);
-                visitedArray[childNode] = true;
+                pairQueue.push({rowOfChild, columnOfChild});
+                visitedArray[rowOfChild][columnOfChild] = true;
+                levelArray[rowOfChild][columnOfChild] = levelArray[rowOfParent][columnOfParent] + 1;
             }
         }
     }
@@ -59,6 +71,13 @@ int main()
     }
 
     memset(visitedArray, false, sizeof(visitedArray));
+    memset(levelArray, -1, sizeof(levelArray));
+
+    int rowOfSource, columnOfSource, rowOfDestination, columnOfDestination;
+    cin >> rowOfSource >> columnOfSource >> rowOfDestination >> columnOfDestination;
+    bfs(rowOfSource, columnOfSource);
+
+    cout << levelArray[rowOfDestination][columnOfDestination] << " " << endl;
 
     return 0;
 }
